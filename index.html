@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>救世軍中原慈善基金皇后山學校 - 網上入學申請系統 | The Salvation Army Centaline Charity Fund Queen's Hill School</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sa: {
+              red: '#C8102E',
+              dark: '#9B0C23',
+              light: '#FDF2F4',
+              border: '#F5C2C7',
+              charcoal: '#1E252B',
+              gold: '#D97706'
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+
+    /* Portal Card Hover Animation */
+    .portal-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .portal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -5px rgba(200, 16, 46, 0.14), 0 8px 10px -6px rgba(200, 16, 46, 0.08);
+      border-color: #C8102E;
+    }
+
+    /* Print A4 Optimization */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- ==================== 1. TOP INSTITUTIONAL HEADER ==================== -->
+  <header class="bg-sa-red border-b-4 border-sa-dark text-white shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Left: Salvation Army Red Shield SVG & School Title -->
+      <div onclick="navigateTo('home')" class="flex items-center space-x-3.5 cursor-pointer group">
+        <!-- Custom Crisp SVG Salvation Army Red Shield Emblem -->
+        <div class="w-12 h-14 sm:w-14 sm:h-16 flex-shrink-0 bg-white rounded-xl p-1 shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 100 115" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="救世軍紅盾標誌">
+            <!-- Outer Crimson Shield -->
+            <path d="M10 8 H90 V58 C90 86 50 107 50 107 C50 107 10 86 10 58 Z" fill="#C8102E" stroke="#9B0C23" stroke-width="3"/>
+            <!-- Inner White Border -->
+            <path d="M15 13 H85 V57 C85 81 50 100 50 100 C50 100 15 81 15 57 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.9"/>
+            <!-- Crown Motif at Top -->
+            <path d="M38 20 L42 14 L46 18 L50 12 L54 18 L58 14 L62 20 Z" fill="#FDE047"/>
+            <!-- Chinese Title -->
+            <text x="50" y="36" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans TC', sans-serif" font-weight="700" font-size="14.5" letter-spacing="1">救世軍</text>
+            <!-- Crossed Swords & Cross Motif -->
+            <line x1="34" y1="42" x2="66" y2="54" stroke="#FDE047" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="66" y1="42" x2="34" y2="54" stroke="#FDE047" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="50" y1="39" x2="50" y2="57" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <line x1="43" y1="45" x2="57" y2="45" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <!-- English Text -->
+            <text x="50" y="68" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="700" font-size="7.5" letter-spacing="0.4">THE</text>
+            <text x="50" y="78" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="700" font-size="8.2" letter-spacing="0.4">SALVATION</text>
+            <text x="50" y="88" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', sans-serif" font-weight="700" font-size="8.2" letter-spacing="0.4">ARMY</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl md:text-2xl font-bold tracking-wide leading-tight">
+            救世軍中原慈善基金皇后山學校
+          </h1>
+          <p class="text-[11px] sm:text-xs md:text-sm text-red-100 font-normal tracking-wide mt-0.5">
+            The Salvation Army Centaline Charity Fund Queen's Hill School
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Institutional Badge & Quick Home Button -->
+      <div class="flex items-center space-x-3 ml-auto">
+        <div class="hidden lg:flex items-center px-3.5 py-1.5 rounded-full bg-sa-dark/80 border border-red-300/30 text-xs font-medium text-amber-200 tracking-wide shadow-xs">
+          北區 81 校網 · 資助全日制小學 · 校訓：誠信愛勤
+        </div>
+        <div id="header-nav-actions" class="hidden flex-shrink-0">
+          <button onclick="navigateTo('home')" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white text-sa-red hover:bg-red-50 text-xs sm:text-sm font-bold shadow-sm transition">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            返回主頁 Home
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Sub-bar Badge -->
+    <div class="lg:hidden bg-sa-dark/90 px-4 py-1 text-center text-[11px] text-amber-200 font-medium border-t border-red-400/20">
+      北區 81 校網 · 資助全日制小學 · 校訓：誠信愛勤
+    </div>
+  </header>
+
+  <!-- ==================== GLOBAL NOTIFICATION TOAST ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 max-w-sm w-full pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-grow flex flex-col">
+
+    <!-- ==================== 2. LANDING PORTAL VIEW ==================== -->
+    <section id="view-home" class="flex-grow flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+      <div class="max-w-3xl w-full text-center">
+        <!-- Centered Welcome Heading -->
+        <h2 class="text-2xl sm:text-3xl font-semibold text-slate-800 tracking-tight">
+          Welcome to the Online Admission Application System
+        </h2>
+        <p class="text-xl sm:text-2xl font-medium text-slate-600 mt-1.5">
+          歡迎使用網上入學申請系統
+        </p>
+
+        <!-- Subtle Horizontal Divider -->
+        <div class="w-48 sm:w-64 h-px bg-slate-200 mx-auto my-6"></div>
+
+        <!-- Academic Year Heading -->
+        <div class="mb-9">
+          <p class="text-base sm:text-lg font-bold text-sa-red">
+            2027-2028 年度小一候補生及各級插班生入學申請
+          </p>
+          <p class="text-sm sm:text-base font-medium text-slate-600 mt-0.5">
+            Online Admissions for P1 Waiting List &amp; Transfer Students (2027-2028)
+          </p>
+        </div>
+
+        <!-- Two Prominent Interactive Action Cards Side-by-Side -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <!-- Card 1: Online Application Form -->
+          <button onclick="startNewApplication()" class="portal-card bg-[#F3F4F6] hover:bg-white border border-slate-300 rounded-xl p-8 sm:p-10 flex flex-col items-center justify-center text-center cursor-pointer group focus:outline-none focus:ring-2 focus:ring-sa-red">
+            <div class="w-16 h-16 rounded-2xl bg-white group-hover:bg-sa-light border border-slate-200 group-hover:border-sa-border flex items-center justify-center mb-4 transition-colors shadow-sm">
+              <svg class="w-9 h-9 text-slate-700 group-hover:text-sa-red transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </div>
+            <span class="text-base sm:text-lg font-bold text-sa-red group-hover:text-sa-dark">
+              Online Application Form
+            </span>
+            <span class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+              網上入學申請表
+            </span>
+            <span class="text-xs text-slate-500 mt-2">
+              填寫小一候補生（叩門）、小一預先登記或插班申請
+            </span>
+          </button>
+
+          <!-- Card 2: Modify / Print Information -->
+          <button onclick="navigateTo('lookup')" class="portal-card bg-[#F3F4F6] hover:bg-white border border-slate-300 rounded-xl p-8 sm:p-10 flex flex-col items-center justify-center text-center cursor-pointer group focus:outline-none focus:ring-2 focus:ring-sa-red">
+            <div class="w-16 h-16 rounded-2xl bg-white group-hover:bg-sa-light border border-slate-200 group-hover:border-sa-border flex items-center justify-center mb-4 transition-colors shadow-sm">
+              <svg class="w-9 h-9 text-slate-700 group-hover:text-sa-red transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+              </svg>
+            </div>
+            <span class="text-base sm:text-lg font-bold text-sa-red group-hover:text-sa-dark">
+              Modify / Print Information
+            </span>
+            <span class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+              更改 / 列印資料
+            </span>
+            <span class="text-xs text-slate-500 mt-2">
+              憑申請編號查詢、修改資料或列印 A4 申請表及面試回條
+            </span>
+          </button>
+        </div>
+
+        <!-- Helpful Collapsible Application Notes & Important Dates Box -->
+        <div class="mt-10 max-w-2xl mx-auto bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden text-left">
+          <button type="button" onclick="toggleNotesBox()" class="w-full px-5 py-4 flex items-center justify-between bg-slate-50/80 hover:bg-slate-100/80 transition focus:outline-none">
+            <div class="flex items-center space-x-2.5">
+              <svg class="w-5 h-5 text-sa-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="font-bold text-slate-800 text-sm sm:text-base">
+                申請須知及重要日程 (Application Notes &amp; Important Dates)
+              </span>
+            </div>
+            <svg id="notes-chevron" class="w-5 h-5 text-slate-500 transform rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <div id="notes-content" class="px-5 py-4 border-t border-slate-200 text-xs sm:text-sm text-slate-600 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-sa-light/60 border border-sa-border rounded-lg p-3.5">
+              <div>
+                <p class="font-bold text-sa-red">小一候補生（叩門）重要日程：</p>
+                <ul class="list-disc list-inside mt-1 space-y-0.5 text-slate-700 text-xs">
+                  <li>網上遞交申請：統一派位結果公佈後 3 個工作天內</li>
+                  <li>首輪面見／筆試：6 月中旬（個別電郵通知）</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-sa-red">各級插班生（P1–P6）申請：</p>
+                <ul class="list-disc list-inside mt-1 space-y-0.5 text-slate-700 text-xs">
+                  <li>全年接受網上登記，視乎各級學額空缺安排筆試及面見</li>
+                  <li>筆試科目：中國語文、英國語文及數學</li>
+                </ul>
+              </div>
+            </div>
+
+            <ul class="list-disc list-inside space-y-1 text-slate-600">
+              <li>請預備<strong>學生證件近照、香港出生證明書／身份證明文件、最近期學校成績表／評估報告</strong>之電子檔案（PDF/JPG/PNG）。</li>
+              <li>小一候補生申請人請一併上載<strong>小一入學申請表家長副本及統一派位結果通知書</strong>。</li>
+              <li>成功遞交後系統將發出專屬<strong>「申請編號 (如 QHS2027-0002)」</strong>，家長可隨時於本系統查閱、更新資料或列印 A4 申請表。</li>
+            </ul>
+
+            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span>校址：新界粉嶺龍峻路2號</span>
+              <span>電話：3151 0323</span>
+              <span>電郵：<a href="mailto:QHS@hkm.salvationarmy.org" class="text-sa-red underline">QHS@hkm.salvationarmy.org</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MULTI-STEP PRIMARY SCHOOL APPLICATION FORM ==================== -->
+    <section id="view-form" class="hidden max-w-4xl w-full mx-auto px-4 py-8">
+      <!-- Mode Banner (New vs Edit) -->
+      <div id="edit-mode-banner" class="hidden mb-4 bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl flex items-center justify-between">
+        <div class="flex items-center space-x-2 text-sm">
+          <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span>正在修改申請資料 — 申請編號：<strong id="editing-ref-display" class="font-mono"></strong></span>
+        </div>
+        <button type="button" onclick="navigateTo('lookup')" class="text-xs underline font-semibold hover:text-amber-700">取消修改</button>
+      </div>
+
+      <!-- Visual Stepper Progress Indicator -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-6 mb-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-sa-red" id="step-counter-label">步驟 1 / 6 (Step 1 of 6)</span>
+          <div class="flex items-center space-x-3">
+            <span id="autosave-status" class="text-[11px] text-slate-400 hidden sm:inline">草稿自動暫存中</span>
+            <span class="text-xs text-slate-500">* 為必填項目 Required</span>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-4">
+          <div id="form-progress-bar" class="bg-sa-red h-full transition-all duration-300 rounded-full" style="width: 16.66%"></div>
+        </div>
+        <!-- Step Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-xs">
+          <button type="button" onclick="goToStep(1)" id="step-pill-1" class="step-pill text-left p-2 rounded-lg border font-medium transition">
+            <div class="font-bold">1. 報讀類別</div>
+            <div class="text-[11px] opacity-80 truncate">Category &amp; School</div>
+          </button>
+          <button type="button" onclick="goToStep(2)" id="step-pill-2" class="step-pill text-left p-2 rounded-lg border font-medium transition">
+            <div class="font-bold">2. 學生資料</div>
+            <div class="text-[11px] opacity-80 truncate">Student Details</div>
+          </button>
+          <button type="button" onclick="goToStep(3)" id="step-pill-3" class="step-pill text-left p-2 rounded-lg border font-medium transition">
+            <div class="font-bold">3. 家長資料</div>
+            <div class="text-[11px] opacity-80 truncate">Parent / Guardian</div>
+          </button>
+          <button type="button" onclick="goToStep(4)" id="step-pill-4" class="step-pill text-left p-2 rounded-lg border font-medium transition">
+            <div class="font-bold">4. 關係與成績</div>
+            <div class="text-[11px] opacity-80 truncate">Affiliation &amp; ECA</div>
+          </button>
+          <button type="button" onclick="goToStep(5)" id="step-pill-5" class="step-pill text-left p-2 rounded-lg border font-medium transition">
+            <div class="font-bold">5. 證明文件</div>
+            <div class="text-[11px] opacity-80 truncate">Documents</div>
+          </button>
+          <button type="button" onclick="goToStep(6)" id="step-pill-6" class="step-pill text-left p-2 rounded-lg border font-medium transition">
+            <div class="font-bold">6. 核對遞交</div>
+            <div class="text-[11px] opacity-80 truncate">Review &amp; Submit</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Form -->
+      <form id="admission-form" onsubmit="handleFormSubmit(event)" oninput="autoSaveDraft()" novalidate class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        
+        <!-- ==================== STEP 1: ADMISSION CATEGORY & CURRENT SCHOOL ==================== -->
+        <div id="form-step-1" class="form-step p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+              <span class="w-7 h-7 rounded-full bg-sa-red text-white text-sm flex items-center justify-center mr-2.5">1</span>
+              報讀類別及現讀學校 Admission Category &amp; Current School
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">救世軍中原慈善基金皇后山學校（香港北區 81 校網資助全日制小學）</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Academic Year -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                申請學年 Academic Year <span class="text-sa-red">*</span>
+              </label>
+              <select name="academic_year" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="2027-2028" selected>2027-2028 年度</option>
+                <option value="2026-2027">2026-2027 年度 (本學年插班 In-year Transfer)</option>
+              </select>
+            </div>
+
+            <!-- Application Category -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                申請類別 Application Category <span class="text-sa-red">*</span>
+              </label>
+              <select name="application_category" id="application_category" onchange="handleCategoryChange()" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="P1_WAITING_LIST">小一候補生申請 (P1 Waiting List / 叩門)</option>
+                <option value="P1_DISCRETIONARY_PRE">小一自行分配學位網上預先登記 (P1 Discretionary Places Pre-registration)</option>
+                <option value="TRANSFER_P1_P6">各級插班生申請 (P1–P6 Transfer Admission)</option>
+              </select>
+            </div>
+
+            <!-- Grade Applying For -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                擬入讀年級 Grade Applying For <span class="text-sa-red">*</span>
+              </label>
+              <select name="applying_grade" id="applying_grade" onchange="handleGradeChange()" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="P1" selected>小一 (P1)</option>
+                <option value="P2">小二 (P2)</option>
+                <option value="P3">小三 (P3)</option>
+                <option value="P4">小四 (P4)</option>
+                <option value="P5">小五 (P5)</option>
+                <option value="P6">小六 (P6)</option>
+              </select>
+            </div>
+
+            <!-- School Net -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                現時所屬小一學校網 Current POA School Net
+              </label>
+              <select name="current_school_net" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="81" selected>81 校網（粉嶺 / 皇后山 / 沙頭角 / 打鼓嶺）</option>
+                <option value="80">80 校網（上水）</option>
+                <option value="83">83 校網（沙頭角部分地區）</option>
+                <option value="84">84 校網（大埔區）</option>
+                <option value="OTHER">其他校網 / 不適用 Other School Net / N/A</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- POA Record (Highlighted & Shown for P1) -->
+          <div id="poa-record-section" class="bg-sa-light/80 border-2 border-sa-border rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-sa-red text-sm sm:text-base flex items-center">
+                <svg class="w-5 h-5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                小一入學統籌辦法紀錄 (POA Record — 小一申請人專用)
+              </h4>
+              <span class="text-[11px] bg-sa-red text-white px-2.5 py-0.5 rounded-full font-semibold">小一重要核對項目</span>
+            </div>
+            <p class="text-xs text-slate-600">如家長於「自行分配學位」及「統一派位」甲部、乙部均以本校為第一志願（「1-1-1」誠意申請），請如實填寫以供優先面見核對。</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  教育局小一入學申請編號 EDB POA Application No.
+                </label>
+                <input type="text" name="edb_poa_no" placeholder="例如：27-123456" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  統一派位獲派學校名稱 Allocated School (如已公佈派位結果)
+                </label>
+                <input type="text" name="poa_allocated_school" placeholder="例如：北區某小學 / 尚未公佈" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  自行分配學位階段曾否報讀本校？<br/><span class="text-slate-500 font-normal">Applied in Discretionary Places Stage?</span>
+                </label>
+                <select name="poa_discretionary_applied" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                  <option value="是">是 Yes（曾報讀本校）</option>
+                  <option value="否">否 No</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  統一派位階段（甲部／乙部）是否將本校列為第一志願？<br/><span class="text-slate-500 font-normal">1st Choice in Central Allocation Part A / Part B?</span>
+                </label>
+                <select name="poa_central_first_choice" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                  <option value="甲部及乙部均為第一志願">甲部及乙部均為第一志願 (Both Part A &amp; Part B 1st Choice)</option>
+                  <option value="僅乙部為第一志願">僅乙部為第一志願 (Part B 1st Choice Only)</option>
+                  <option value="僅甲部為第一志願">僅甲部為第一志願 (Part A 1st Choice Only)</option>
+                  <option value="非第一志願 / 尚未填表">非第一志願 / 尚未填表 (Not 1st Choice / Pending)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current School Info -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+            <h4 class="font-bold text-slate-800 text-sm">現就讀學校資料 Current School Information</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  現就讀幼稚園／小學名稱 Current Kindergarten / Primary School Name <span class="text-sa-red">*</span>
+                </label>
+                <input type="text" name="current_school_name" required placeholder="例如：救世軍中原慈善基金皇后山幼稚園" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  現就讀班別／年級 Current Class / Grade <span class="text-sa-red">*</span>
+                </label>
+                <input type="text" name="current_class_grade" required placeholder="例如：K3 高班 / P2 2B班" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  學生編號 STRN (8-digit Student Reference Number — 小一可選填，小二至小六插班生建議填寫)
+                </label>
+                <input type="text" name="strn" maxlength="10" placeholder="例如：81094521" class="w-full sm:w-1/2 font-mono uppercase rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 2: STUDENT PARTICULARS ==================== -->
+        <div id="form-step-2" class="form-step hidden p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+              <span class="w-7 h-7 rounded-full bg-sa-red text-white text-sm flex items-center justify-center mr-2.5">2</span>
+              學生個人資料 Student Particulars
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">請依照香港出生證明書、香港身份證或有效旅遊證件上的資料準確填寫。</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+            <!-- Chinese Name -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                中文姓名 Chinese Name <span class="text-sa-red">*</span>
+              </label>
+              <input type="text" name="student_name_zh" required placeholder="例如：陳子朗" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+
+            <!-- English Surname -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                英文姓氏 English Surname <span class="text-sa-red">*</span>
+              </label>
+              <input type="text" name="student_surname_en" required placeholder="例如：CHAN" class="w-full uppercase rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+
+            <!-- English Given Name -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                英文名字 English Given Name <span class="text-sa-red">*</span>
+              </label>
+              <input type="text" name="student_given_name_en" required placeholder="例如：TSZ LONG" class="w-full uppercase rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+
+            <!-- Gender -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                性別 Gender <span class="text-sa-red">*</span>
+              </label>
+              <select name="gender" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="">-- 請選擇 Select --</option>
+                <option value="M">男 Male</option>
+                <option value="F">女 Female</option>
+              </select>
+            </div>
+
+            <!-- Date of Birth -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                出生日期 Date of Birth <span class="text-sa-red">*</span>
+              </label>
+              <input type="date" name="dob" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+
+            <!-- Place of Birth -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                出生地點 Place of Birth <span class="text-sa-red">*</span>
+              </label>
+              <select name="place_of_birth" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="香港 Hong Kong">香港 Hong Kong</option>
+                <option value="中國內地 Mainland China">中國內地 Mainland China</option>
+                <option value="澳門 Macau">澳門 Macau</option>
+                <option value="其他地區 Other">其他地區 Other</option>
+              </select>
+            </div>
+
+            <!-- Nationality -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                國籍 Nationality <span class="text-sa-red">*</span>
+              </label>
+              <input type="text" name="nationality" value="中國 Chinese" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+
+            <!-- ID Document Type & Number -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                身份證明文件類別 ID Document Type <span class="text-sa-red">*</span>
+              </label>
+              <select name="id_doc_type" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="香港出生證明書">香港出生證明書 (HK Birth Cert)</option>
+                <option value="香港身份證">香港身份證 (HKID)</option>
+                <option value="旅遊證件">旅遊證件 (Travel Doc)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                證件號碼 Document Number <span class="text-sa-red">*</span>
+              </label>
+              <input type="text" name="id_doc_number" required placeholder="例如：S891234(5)" class="w-full uppercase font-mono rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+
+            <!-- HK Residency Status -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                居港身份 Residency Status <span class="text-sa-red">*</span>
+              </label>
+              <select name="residency_status" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="香港永久性居民 / 居留權">香港居留權 (Right of Abode in HK)</option>
+                <option value="受養人簽證 / 獲准逗留">受養人簽證 (Dependent Visa / Permitted to Stay)</option>
+                <option value="單程證">前往港澳通行證（單程證）</option>
+              </select>
+            </div>
+
+            <!-- Home Language -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                家庭常用語言 Home Language
+              </label>
+              <select name="home_language" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="粵語 Cantonese">粵語 Cantonese</option>
+                <option value="普通話 Putonghua">普通話 Putonghua</option>
+                <option value="英語 English">英語 English</option>
+                <option value="其他 Other">其他 Other</option>
+              </select>
+            </div>
+
+            <!-- Religion -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                宗教信仰 Religion
+              </label>
+              <select name="religion" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                <option value="無 None">無 None</option>
+                <option value="基督教 Christianity">基督教 Christianity</option>
+                <option value="天主教 Catholicism">天主教 Catholicism</option>
+                <option value="其他 Other">其他 Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Residential Estate/Area, Full Address & Notification Email -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                居住屋苑／地區 Residential Estate / Area <span class="text-sa-red">*</span>
+              </label>
+              <input type="text" name="residential_area" id="residential_area" list="estate-suggestions" required placeholder="例如：皇后山邨" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              <datalist id="estate-suggestions">
+                <option value="皇后山邨">
+                <option value="山麗苑">
+                <option value="粉嶺">
+                <option value="上水">
+                <option value="沙頭角 / 打鼓嶺">
+                <option value="大埔區">
+                <option value="其他地區">
+              </datalist>
+              <!-- Quick Suggestion Chips -->
+              <div class="flex flex-wrap gap-1.5 mt-1.5">
+                <button type="button" onclick="setQuickEstate('皇后山邨')" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sa-light hover:text-sa-red text-slate-600 transition">皇后山邨</button>
+                <button type="button" onclick="setQuickEstate('山麗苑')" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sa-light hover:text-sa-red text-slate-600 transition">山麗苑</button>
+                <button type="button" onclick="setQuickEstate('粉嶺')" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sa-light hover:text-sa-red text-slate-600 transition">粉嶺</button>
+                <button type="button" onclick="setQuickEstate('上水')" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sa-light hover:text-sa-red text-slate-600 transition">上水</button>
+                <button type="button" onclick="setQuickEstate('其他地區')" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sa-light hover:text-sa-red text-slate-600 transition">其他地區</button>
+              </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                詳細通訊地址 Full Correspondence Address <span class="text-sa-red">*</span>
+              </label>
+              <input type="text" name="address" required placeholder="例如：新界粉嶺龍馬路66號皇后山邨皇溢樓 15 樓 1508 室" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+
+            <div class="md:col-span-3">
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                家長通知電郵 Notification Email <span class="text-sa-red">*</span>
+              </label>
+              <input type="email" name="notification_email" required placeholder="parent@example.com（面試、筆試及取錄通知將發送至此電郵）" class="w-full sm:w-2/3 rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 3: PARENT / GUARDIAN DETAILS ==================== -->
+        <div id="form-step-3" class="form-step hidden p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+              <span class="w-7 h-7 rounded-full bg-sa-red text-white text-sm flex items-center justify-center mr-2.5">3</span>
+              家長／監護人資料 Parent / Guardian Details
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">請填寫父母親資料及指定主要緊急聯絡人，確保校方能隨時與家長取得聯繫。</p>
+          </div>
+
+          <!-- Father Card -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+            <h4 class="font-bold text-slate-800 text-base border-b border-slate-200 pb-2">父親資料 Father's Particulars</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">中文姓名 Chinese Name</label>
+                <input type="text" name="father_name_zh" placeholder="例如：陳志強" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">英文姓名 English Name</label>
+                <input type="text" name="father_name_en" placeholder="例如：CHAN CHI KEUNG" class="w-full uppercase rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">手提電話 Mobile Phone</label>
+                <input type="tel" name="father_mobile" placeholder="例如：91234567" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">職業 Occupation</label>
+                <input type="text" name="father_occupation" placeholder="例如：資訊科技經理" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">教育程度 Education Level</label>
+                <select name="father_education" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                  <option value="中學 Secondary">中學 Secondary</option>
+                  <option value="文憑 / 副學士 Diploma / Associate">文憑 / 副學士 Diploma / Associate</option>
+                  <option value="學士學位 Bachelor's Degree" selected>學士學位 Bachelor's Degree</option>
+                  <option value="碩士或以上 Postgraduate">碩士或以上 Postgraduate</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mother Card -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+            <h4 class="font-bold text-slate-800 text-base border-b border-slate-200 pb-2">母親資料 Mother's Particulars</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">中文姓名 Chinese Name</label>
+                <input type="text" name="mother_name_zh" placeholder="例如：林嘉欣" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">英文姓名 English Name</label>
+                <input type="text" name="mother_name_en" placeholder="例如：LAM KA YAN" class="w-full uppercase rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">手提電話 Mobile Phone</label>
+                <input type="tel" name="mother_mobile" placeholder="例如：62345678" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">職業 Occupation</label>
+                <input type="text" name="mother_occupation" placeholder="例如：行政主任" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">教育程度 Education Level</label>
+                <select name="mother_education" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                  <option value="中學 Secondary">中學 Secondary</option>
+                  <option value="文憑 / 副學士 Diploma / Associate">文憑 / 副學士 Diploma / Associate</option>
+                  <option value="學士學位 Bachelor's Degree" selected>學士學位 Bachelor's Degree</option>
+                  <option value="碩士或以上 Postgraduate">碩士或以上 Postgraduate</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Emergency Contact -->
+          <div class="bg-sa-light/50 border border-sa-border rounded-xl p-5 space-y-4">
+            <h4 class="font-bold text-slate-800 text-base border-b border-sa-border pb-2">主要緊急聯絡人 Primary Emergency Contact <span class="text-sa-red">*</span></h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">聯絡人身份 Role <span class="text-sa-red">*</span></label>
+                <select name="emergency_role" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                  <option value="母親 Mother" selected>母親 Mother</option>
+                  <option value="父親 Father">父親 Father</option>
+                  <option value="監護人 Guardian">合法監護人 Guardian</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">緊急聯絡人姓名 Contact Name <span class="text-sa-red">*</span></label>
+                <input type="text" name="emergency_contact_name" required placeholder="例如：林嘉欣" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">緊急聯絡電話 Emergency Phone <span class="text-sa-red">*</span></label>
+                <input type="tel" name="emergency_contact_phone" required placeholder="例如：62345678" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 4: SCHOOL AFFILIATION, ACADEMIC & ECA ==================== -->
+        <div id="form-step-4" class="form-step hidden p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+              <span class="w-7 h-7 rounded-full bg-sa-red text-white text-sm flex items-center justify-center mr-2.5">4</span>
+              與本校關係、學業成績及課外活動 School Affiliation, Academic &amp; ECA
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">請填寫家庭與本校及救世軍的聯繫、最近期成績表現及課外活動獎項。</p>
+          </div>
+
+          <!-- 4A: Affiliation with QHS / The Salvation Army -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+            <h4 class="font-bold text-slate-800 text-sm">一、與本校／救世軍關係 Affiliation with QHS / The Salvation Army</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  兄／姊現正就讀本校 (Sibling currently studying at QHS)
+                </label>
+                <input type="text" name="sibling_current_qhs" placeholder="請填寫兄／姊姓名及班別，例如：陳大文 3A班（如沒有請留空）" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  兄／姊／父／母為本校或救世軍屬校畢業生 (Alumni of QHS / SA Schools)
+                </label>
+                <input type="text" name="sa_alumni_details" placeholder="請填寫關係、姓名及就讀學校／畢業年份（如沒有請留空）" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  父／母為救世軍同工或現職本校教職員 (Parent employed by QHS / SA)
+                </label>
+                <select name="parent_qhs_sa_staff" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                  <option value="沒有 None">沒有 None</option>
+                  <option value="現職本校教職員">父／母為現職本校教職員 (Current QHS Staff)</option>
+                  <option value="救世軍全職同工">父／母為救世軍全職同工 (Salvation Army Staff)</option>
+                  <option value="本校法團校董會校董">父／母為本校法團校董會校董 (SMC Manager)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  所屬基督教教會／救世軍部隊名稱 Church / Salvation Army Corps (選填)
+                </label>
+                <input type="text" name="church_corps_name" placeholder="例如：救世軍皇后山隊（選填）" class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4B: Recent Academic Grades & Conduct -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-slate-800 text-sm">二、最近期校內學業成績及操行 Recent Academic Grades &amp; Conduct</h4>
+              <span class="text-[11px] text-slate-500">插班生必填；小一申請人可按幼稚園評估報告選填</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">中文 Chinese</label>
+                <input type="text" name="grade_chinese" placeholder="如 A / 88" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">英文 English</label>
+                <input type="text" name="grade_english" placeholder="如 A / 90" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">數學 Mathematics</label>
+                <input type="text" name="grade_math" placeholder="如 A+ / 95" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">常識/科學/人文</label>
+                <input type="text" name="grade_gs_science" placeholder="如 A / 86" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">操行 Conduct</label>
+                <select name="conduct_grade" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red">
+                  <option value="A">A (優異)</option>
+                  <option value="B+">B+ (良佳)</option>
+                  <option value="B">B (良好)</option>
+                  <option value="C">C (尚可)</option>
+                  <option value="N/A">不適用 N/A</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4C: Dynamic Extra-Curricular Activities, Awards & Services (Up to 3 items) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-slate-800 text-sm">三、課外活動、獎項及服務 Extra-Curricular Activities, Awards &amp; Services</h4>
+                <p class="text-xs text-slate-500 mt-0.5">最多可填寫 3 項最具代表性的活動、比賽獎項或服務紀錄（例如：香港學校朗誦節優異獎、ABRSM 鋼琴三級）。</p>
+              </div>
+              <button type="button" id="btn-add-eca" onclick="addEcaRow()" class="px-3 py-1.5 rounded-lg bg-sa-red text-white text-xs font-semibold hover:bg-sa-dark transition flex items-center shadow-xs">
+                + 新增項目 Add Item (<span id="eca-count-badge">1</span>/3)
+              </button>
+            </div>
+
+            <div id="eca-list-container" class="space-y-3">
+              <!-- Dynamic ECA Rows Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- 4D: Health / Allergies / SEN Notes -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+              健康及特別學習支援需要 Health / Allergies / SEN Notes（資料絕對保密）
+            </label>
+            <textarea name="health_sen_notes" rows="2" placeholder="如學生有食物／藥物敏感（如蠶豆症）、長期病患，或曾接受特殊學習需要支援（如言語治療、讀寫支援），請簡述以便校方適切支援（如沒有請填「無」）。" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red"></textarea>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 5: SUPPORTING DOCUMENTS UPLOAD ==================== -->
+        <div id="form-step-5" class="form-step hidden p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+              <span class="w-7 h-7 rounded-full bg-sa-red text-white text-sm flex items-center justify-center mr-2.5">5</span>
+              證明文件上載 Supporting Documents Upload
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">支援 PDF、JPG 或 PNG 格式（單一檔案上限 5MB；標註「必交」項目必須選擇檔案後方可進入下一步）。</p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Doc 1: Student Passport Photo [Required] -->
+            <div class="border-2 border-dashed border-slate-300 hover:border-sa-red rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 transition">
+              <div class="flex items-start space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-sa-light text-sa-red flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-sm font-bold text-slate-800">1. 學生證件近照 Student Passport Photo</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sa-red text-white">必交 Required</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">正面免冠彩色近照 (JPG / PNG)</p>
+                  <p id="doc_photo_status" class="text-xs font-medium text-slate-500 mt-1">尚未選擇檔案</p>
+                </div>
+              </div>
+              <label class="self-start sm:self-center flex-shrink-0 px-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-sa-light hover:text-sa-red hover:border-sa-border cursor-pointer transition shadow-2xs">
+                選擇檔案 Browse
+                <input type="file" accept="image/*" class="hidden" onchange="handleFileUpload(this, 'doc_photo')" />
+              </label>
+            </div>
+
+            <!-- Doc 2: HK Birth Certificate / ID [Required] -->
+            <div class="border-2 border-dashed border-slate-300 hover:border-sa-red rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 transition">
+              <div class="flex items-start space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-sa-light text-sa-red flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-sm font-bold text-slate-800">2. 香港出生證明書／身份證明文件 HK Birth Certificate / ID</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sa-red text-white">必交 Required</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">出生證明書、香港身份證或有效居留證明文件副本 (PDF / JPG / PNG)</p>
+                  <p id="doc_id_status" class="text-xs font-medium text-slate-500 mt-1">尚未選擇檔案</p>
+                </div>
+              </div>
+              <label class="self-start sm:self-center flex-shrink-0 px-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-sa-light hover:text-sa-red hover:border-sa-border cursor-pointer transition shadow-2xs">
+                選擇檔案 Browse
+                <input type="file" accept=".pdf,image/*" class="hidden" onchange="handleFileUpload(this, 'doc_id')" />
+              </label>
+            </div>
+
+            <!-- Doc 3: POA Application Copy & Central Allocation Result Slip (for P1 Waiting List) -->
+            <div class="border-2 border-dashed border-slate-300 hover:border-sa-red rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 transition">
+              <div class="flex items-start space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-bold text-slate-800">3. 小一入學申請表家長副本及統一派位結果通知書</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900">小一候補生適用 P1 Waiting List</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">POA Application Copy &amp; Central Allocation Result Slip (PDF / JPG / PNG)</p>
+                  <p id="doc_poa_status" class="text-xs font-medium text-slate-500 mt-1">尚未選擇檔案</p>
+                </div>
+              </div>
+              <label class="self-start sm:self-center flex-shrink-0 px-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-sa-light hover:text-sa-red hover:border-sa-border cursor-pointer transition shadow-2xs">
+                選擇檔案 Browse
+                <input type="file" accept=".pdf,image/*" class="hidden" onchange="handleFileUpload(this, 'doc_poa')" />
+              </label>
+            </div>
+
+            <!-- Doc 4: Recent School Report Cards [Required] -->
+            <div class="border-2 border-dashed border-slate-300 hover:border-sa-red rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 transition">
+              <div class="flex items-start space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-sa-light text-sa-red flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-sm font-bold text-slate-800">4. 最近期學校成績表／學習評估報告 Recent School Report Cards</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sa-red text-white">必交 Required</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">幼稚園學習評估報告或最近兩學期小學成績表副本 (PDF / JPG / PNG)</p>
+                  <p id="doc_report_status" class="text-xs font-medium text-slate-500 mt-1">尚未選擇檔案</p>
+                </div>
+              </div>
+              <label class="self-start sm:self-center flex-shrink-0 px-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-sa-light hover:text-sa-red hover:border-sa-border cursor-pointer transition shadow-2xs">
+                選擇檔案 Browse
+                <input type="file" accept=".pdf,image/*" class="hidden" onchange="handleFileUpload(this, 'doc_report')" />
+              </label>
+            </div>
+
+            <!-- Doc 5: Certificates / Awards / Recommendation Letter [Optional] -->
+            <div class="border-2 border-dashed border-slate-300 hover:border-sa-red rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 transition">
+              <div class="flex items-start space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-sm font-bold text-slate-800">5. 課外活動證書／獎狀／推薦信 Certificates / Awards / Recommendation</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">選交 Optional</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">建議合併為單一 PDF 檔案（最多 4 頁）上載</p>
+                  <p id="doc_awards_status" class="text-xs font-medium text-slate-500 mt-1">尚未選擇檔案</p>
+                </div>
+              </div>
+              <label class="self-start sm:self-center flex-shrink-0 px-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-sa-light hover:text-sa-red hover:border-sa-border cursor-pointer transition shadow-2xs">
+                選擇檔案 Browse
+                <input type="file" accept=".pdf,image/*" class="hidden" onchange="handleFileUpload(this, 'doc_awards')" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 6: DECLARATION, SUMMARY REVIEW & SUBMIT ==================== -->
+        <div id="form-step-6" class="form-step hidden p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+              <span class="w-7 h-7 rounded-full bg-sa-red text-white text-sm flex items-center justify-center mr-2.5">6</span>
+              聲明、資料核對及遞交 Declaration, Summary Review &amp; Submit
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">請仔細核對以下填報摘要，確認無誤後勾選收集個人資料聲明並正式遞交。</p>
+          </div>
+
+          <!-- Clean Read-Only Summary Preview -->
+          <div id="step6-review-summary" class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-xs sm:text-sm space-y-4 text-slate-700">
+            <!-- Dynamically populated before entering Step 6 -->
+          </div>
+
+          <!-- PICS Statement -->
+          <div class="bg-sa-light/50 border border-sa-border rounded-xl p-5 text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed max-h-48 overflow-y-auto">
+            <p class="font-bold text-sa-red">救世軍中原慈善基金皇后山學校 — 收集個人資料聲明 (Personal Information Collection Statement)：</p>
+            <p>1. 申請人於本系統提供之個人資料，將只用於救世軍中原慈善基金皇后山學校處理入學申請、安排面見及筆試、學位註冊及相關教育行政用途。</p>
+            <p>2. 根據《個人資料（私隱）條例》，申請人有權要求查閱及改正本申請表上所填報的個人資料。如欲查閱或更改資料，可透過本系統「更改 / 列印資料」功能或致電 3151 0323 與本校校務處聯絡。</p>
+            <p>3. 本人謹此聲明，本申請表內所填報之一切資料及上載之證明文件均屬真確無訛。本人明白如提供虛假或誤導性資料，有關入學申請或已獲派之學位將被取消。</p>
+          </div>
+
+          <label class="flex items-start space-x-3 p-4 rounded-xl border-2 border-slate-300 bg-white cursor-pointer hover:border-sa-red transition">
+            <input type="checkbox" id="pics_agree" name="pics_agree" required class="mt-1 w-4 h-4 text-sa-red rounded focus:ring-sa-red" />
+            <span class="text-sm font-medium text-slate-800">
+              本人已細閱並同意上述《收集個人資料聲明》，並確認所填寫的資料全部真確無誤。<br/>
+              <span class="text-xs text-slate-500 font-normal">I have read and agreed to the Personal Information Collection Statement (PICS) and declare that all information provided is true and accurate.</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Form Navigation Footer -->
+        <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-between">
+          <button type="button" id="btn-prev-step" onclick="changeStep(-1)" class="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 transition disabled:opacity-40">
+            ← 上一步 Previous
+          </button>
+
+          <div class="flex items-center space-x-3">
+            <button type="button" id="btn-next-step" onclick="changeStep(1)" class="px-6 py-2.5 rounded-lg bg-sa-red text-white text-sm font-semibold hover:bg-sa-dark transition shadow-sm">
+              下一步 Next →
+            </button>
+            <button type="submit" id="btn-submit-form" class="hidden px-7 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition shadow-sm">
+              確認並遞交申請 Submit Application
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== VIEW 3B: OFFICIAL CONFIRMATION RECEIPT ==================== -->
+    <section id="view-success" class="hidden max-w-2xl w-full mx-auto px-4 py-12">
+      <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-800">網上入學申請已成功遞交！</h3>
+        <p class="text-sm text-slate-500 mt-1">Official Admission Application Receipt — Queen's Hill School</p>
+
+        <div class="my-6 bg-sa-light border border-sa-border rounded-xl p-5">
+          <p class="text-xs font-semibold text-sa-red uppercase tracking-wider">專屬申請編號 Application Reference Number</p>
+          <div class="flex items-center justify-center space-x-3 mt-2">
+            <span id="submitted-ref-number" class="text-2xl sm:text-3xl font-mono font-bold text-slate-900 tracking-wider">QHS2027-0002</span>
+            <button type="button" onclick="copyRefNumber()" class="px-3 py-1.5 rounded-lg bg-white border border-sa-border text-xs font-semibold text-sa-red hover:bg-sa-red hover:text-white transition">
+              複製編號 Copy
+            </button>
+          </div>
+          <p class="text-xs text-slate-600 mt-2.5">請妥善保存此申請編號，日後可憑此編號及學生出生日期於「更改 / 列印資料」修改內容或列印面試回條。</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+          <button type="button" onclick="openPrintViewForCurrent()" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-sa-red text-white text-sm font-semibold hover:bg-sa-dark transition shadow-xs">
+            列印申請表 Print Application
+          </button>
+          <button type="button" onclick="navigateTo('home')" class="w-full sm:w-auto px-6 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+            返回主頁 Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODIFY / PRINT INFORMATION PORTAL ==================== -->
+    <section id="view-lookup" class="hidden max-w-xl w-full mx-auto px-4 py-12">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="text-center mb-6">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-800">更改 / 列印資料</h3>
+          <p class="text-sm text-slate-500 mt-1">Modify / Print Online Application Information</p>
+        </div>
+
+        <!-- Step A: Verification Form -->
+        <form id="lookup-form" onsubmit="handleLookupVerify(event)" class="space-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+              申請編號 Application Reference Number <span class="text-sa-red">*</span>
+            </label>
+            <input type="text" id="lookup-ref" required placeholder="例如：QHS2027-0001" class="w-full uppercase font-mono rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+              核實身份資料 Verification Credential <span class="text-sa-red">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
+              <button type="button" id="verify-tab-dob" onclick="switchVerifyMode('dob')" class="py-2 px-3 rounded-lg border border-sa-red bg-sa-light text-sa-red font-semibold transition">
+                學生出生日期 (DOB)
+              </button>
+              <button type="button" id="verify-tab-doc" onclick="switchVerifyMode('doc')" class="py-2 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold transition">
+                出生證 / 身份證號碼
+              </button>
+            </div>
+
+            <div id="verify-input-dob">
+              <input type="date" id="lookup-dob" required class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+            <div id="verify-input-doc" class="hidden">
+              <input type="text" id="lookup-doc" placeholder="例如：S891234(5)" class="w-full uppercase font-mono rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sa-red" />
+            </div>
+          </div>
+
+          <!-- Pre-loaded Demo Helper Button -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-600">測試系統功能？可一鍵載入預設記錄：</span>
+            <button type="button" onclick="fillDemoLookup()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-sa-red hover:bg-sa-light transition shadow-2xs">
+              一鍵填入示範申請編號 (Load Demo Record: QHS2027-0001)
+            </button>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-sa-red text-white text-sm font-semibold hover:bg-sa-dark transition shadow-sm">
+            核實身份並繼續 Verify &amp; Continue
+          </button>
+        </form>
+
+        <!-- Step B: Verified Action Panel (Shown once verified) -->
+        <div id="verified-action-panel" class="hidden mt-6 pt-6 border-t border-slate-200 space-y-4">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs sm:text-sm text-emerald-900">
+            <div class="flex items-center justify-between">
+              <span class="font-bold">✓ 已核實申請記錄 Verified Record</span>
+              <span id="verified-ref-badge" class="font-mono font-bold bg-white px-2 py-0.5 rounded border border-emerald-300">QHS2027-0001</span>
+            </div>
+            <p class="mt-1.5">學生姓名：<strong id="verified-student-name">陳子朗 CHAN TSZ LONG</strong></p>
+            <p class="mt-0.5">報讀類別：<span id="verified-category-text">小一候補生申請 (P1)</span></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="editVerifiedRecord()" class="w-full py-3 px-4 rounded-xl bg-sa-red text-white text-sm font-semibold hover:bg-sa-dark transition flex flex-col items-center justify-center text-center shadow-xs">
+              <span>修改申請資料</span>
+              <span class="text-[11px] font-normal opacity-90">Modify Application Data</span>
+            </button>
+            <button type="button" onclick="printVerifiedRecord()" class="w-full py-3 px-4 rounded-xl border-2 border-sa-red text-sa-red bg-white text-sm font-semibold hover:bg-sa-light transition flex flex-col items-center justify-center text-center">
+              <span>列印申請表及面試回條</span>
+              <span class="text-[11px] font-normal text-slate-600">Print Application Summary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PRINTABLE A4 INSTITUTIONAL LAYOUT ==================== -->
+    <section id="view-print" class="hidden max-w-4xl w-full mx-auto px-4 py-8">
+      <!-- Top Action Bar (Hidden when printing) -->
+      <div class="no-print mb-4 flex items-center justify-between bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <button type="button" onclick="navigateTo('lookup')" class="text-sm font-semibold text-slate-600 hover:text-slate-900">
+          ← 返回查詢 Back
+        </button>
+        <div class="flex items-center space-x-3">
+          <button type="button" onclick="editFromPrintView()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+            修改資料 Modify
+          </button>
+          <button type="button" onclick="window.print()" class="px-5 py-2 rounded-lg bg-sa-red text-white text-sm font-semibold hover:bg-sa-dark shadow-sm flex items-center">
+            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            列印 / 儲存 PDF (Print A4)
+          </button>
+        </div>
+      </div>
+
+      <!-- A4 Summary Document -->
+      <div id="print-area" class="bg-white border border-slate-300 rounded-xl p-7 sm:p-10 shadow-sm text-slate-800">
+        <!-- Print Header with Salvation Army Red Shield Logo -->
+        <div class="flex items-start justify-between border-b-2 border-sa-red pb-4 mb-5 gap-4">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-12 h-14 flex-shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 100 115" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 8 H90 V58 C90 86 50 107 50 107 C50 107 10 86 10 58 Z" fill="#C8102E" stroke="#9B0C23" stroke-width="3"/>
+                <path d="M15 13 H85 V57 C85 81 50 100 50 100 C50 100 15 81 15 57 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="50" y="36" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="15">救世軍</text>
+                <line x1="50" y1="39" x2="50" y2="56" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="43" y1="45" x2="57" y2="45" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="50" y="68" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="7.5">THE</text>
+                <text x="50" y="78" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="8.2">SALVATION</text>
+                <text x="50" y="88" text-anchor="middle" fill="#FFFFFF" font-weight="700" font-size="8.2">ARMY</text>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">救世軍中原慈善基金皇后山學校</h2>
+              <p class="text-[11px] text-slate-600">The Salvation Army Centaline Charity Fund Queen's Hill School</p>
+              <p class="text-xs sm:text-sm font-bold text-sa-red mt-1">救世軍中原慈善基金皇后山學校 — 2027-2028年度網上入學申請表</p>
+            </div>
+          </div>
+
+          <!-- Ref No & Photo Box -->
+          <div class="flex items-start space-x-3 flex-shrink-0">
+            <div class="text-right">
+              <div class="inline-block border border-slate-400 px-3 py-1.5 rounded text-left">
+                <p class="text-[9px] text-slate-500 uppercase">申請編號 Application Ref. No.</p>
+                <p id="print-ref-no" class="text-sm sm:text-base font-mono font-bold text-slate-900">QHS2027-0001</p>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-1">遞交日期：<span id="print-submitted-at">2026-12-09</span></p>
+            </div>
+            <!-- Student Photo Box -->
+            <div class="w-20 h-24 border border-slate-400 rounded flex flex-col items-center justify-center text-[10px] text-slate-400 text-center p-1 bg-slate-50">
+              <span>學生近照</span>
+              <span>Student Photo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Print Content Grid (Populated dynamically) -->
+        <div id="print-content-body" class="space-y-4 text-xs"></div>
+
+        <!-- Parent Signature & Interview Slip Tear-off Section -->
+        <div class="mt-6 pt-4 border-t border-slate-300 grid grid-cols-2 gap-8 text-xs text-slate-700">
+          <div>
+            <p>家長／監護人簽署 Parent/Guardian Signature：</p>
+            <div class="h-10 border-b border-slate-400 mt-3"></div>
+          </div>
+          <div>
+            <p>日期 Date：</p>
+            <div class="h-10 border-b border-slate-400 mt-3"></div>
+          </div>
+        </div>
+
+        <!-- Perforated Interview Acknowledgement Slip -->
+        <div class="mt-6 pt-4 border-t-2 border-dashed border-slate-400 text-xs">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-900">【面試回條 Interview Acknowledgement Slip — 面見當日請攜同此回條】</span>
+            <span class="font-mono font-bold text-sa-red" id="print-slip-ref">QHS2027-0001</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-300 rounded p-3">
+            <div><span class="text-slate-500">學生姓名：</span><strong id="print-slip-name">陳子朗</strong></div>
+            <div><span class="text-slate-500">報讀年級：</span><strong id="print-slip-grade">小一 (P1)</strong></div>
+            <div><span class="text-slate-500">證件號碼：</span><span id="print-slip-doc">S891234(5)</span></div>
+            <div class="col-span-2"><span class="text-slate-500">面試日期及時間（由校方填寫）：</span>___________________________</div>
+            <div><span class="text-slate-500">校務處蓋印：</span>_____________</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 6. BACKEND DEVELOPER REFERENCE MODAL ==================== -->
+  <div id="schema-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-sa-charcoal text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">後端資料庫結構參考 (Database Schema / JSON API 結構參考)</h3>
+          <p class="text-xs text-slate-300">救世軍中原慈善基金皇后山學校 — 關聯式 SQL 資料表 (applications, application_awards, application_documents) 與 JSON Payload</p>
+        </div>
+        <button onclick="toggleSchemaModal(false)" class="text-slate-300 hover:text-white p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tabs inside Modal -->
+      <div class="bg-slate-800 px-6 pt-2 flex space-x-2 border-b border-slate-700 text-xs">
+        <button type="button" id="schema-tab-sql" onclick="switchSchemaTab('sql')" class="px-4 py-2 rounded-t-lg bg-slate-900 text-sky-400 font-bold border-t border-x border-slate-700">
+          SQL 資料表結構 (3 Relational Tables)
+        </button>
+        <button type="button" id="schema-tab-json" onclick="switchSchemaTab('json')" class="px-4 py-2 rounded-t-lg text-slate-300 hover:text-white font-semibold">
+          即時 JSON API Payload
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto bg-slate-900 font-mono text-xs leading-relaxed flex-grow">
+        <pre id="schema-sql-display" class="text-sky-300"></pre>
+        <pre id="schema-json-display" class="hidden text-emerald-300"></pre>
+      </div>
+
+      <div class="px-6 py-3 bg-slate-100 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-xs text-slate-500">資料表：<code class="font-mono font-bold text-slate-700">applications, application_awards, application_documents</code></span>
+        <div class="flex space-x-2">
+          <button onclick="copyActiveSchemaContent()" class="px-4 py-1.5 rounded-lg bg-sa-red text-white text-xs font-semibold hover:bg-sa-dark">
+            Copy JSON / SQL
+          </button>
+          <button onclick="toggleSchemaModal(false)" class="px-4 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold">
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DARK CHARCOAL FOOTER ==================== -->
+  <footer class="bg-sa-charcoal text-slate-300 text-xs py-5 px-4 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+      <div class="space-y-1">
+        <p class="font-medium text-white">
+          救世軍中原慈善基金皇后山學校 | 地址：新界粉嶺龍峻路2號 | 電話：3151 0323 | 電郵：<a href="mailto:QHS@hkm.salvationarmy.org" class="underline hover:text-red-300">QHS@hkm.salvationarmy.org</a>
+        </p>
+        <p class="text-slate-400">
+          Version 1.0 &copy; 2026 救世軍中原慈善基金皇后山學校 |
+          <button type="button" onclick="toggleSchemaModal(true)" class="text-amber-300 hover:text-amber-200 underline font-medium ml-1">
+            後端資料庫結構參考 (DB Schema)
+          </button>
+        </p>
+      </div>
+      <div class="text-slate-400 text-[11px]">
+        The Salvation Army Centaline Charity Fund Queen's Hill School
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'qhs_admission_records_2027_v2';
+    const DRAFT_STORAGE_KEY = 'qhs_admission_draft_2027_v2';
+
+    let currentStep = 1;
+    const totalSteps = 6;
+    let editingRefNo = null;
+    let currentActiveRecord = null;
+    let lookupVerifyMode = 'dob';
+    let activeSchemaTab = 'sql';
+    let ecaItems = [{ year: '', activity: '', award: '' }];
+    let uploadedDocs = {
+      doc_photo: null,
+      doc_id: null,
+      doc_poa: null,
+      doc_report: null,
+      doc_awards: null
+    };
+
+    // Pre-loaded Demo Application Record (QHS2027-0001)
+    const DEMO_APPLICATION = {
+      application_ref_no: 'QHS2027-0001',
+      submitted_at: '2026-12-09 10:30:00',
+      academic_year: '2027-2028',
+      application_category: 'P1_WAITING_LIST',
+      applying_grade: 'P1',
+      current_school_net: '81',
+      edb_poa_no: '27-123456',
+      poa_allocated_school: '北區81校網某資助小學',
+      poa_discretionary_applied: '是',
+      poa_central_first_choice: '甲部及乙部均為第一志願',
+      current_school_name: '救世軍中原慈善基金皇后山幼稚園',
+      current_class_grade: 'K3 高班',
+      strn: '81094521',
+      student_name_zh: '陳子朗',
+      student_surname_en: 'CHAN',
+      student_given_name_en: 'TSZ LONG',
+      gender: 'M',
+      dob: '2021-06-15',
+      place_of_birth: '香港 Hong Kong',
+      nationality: '中國 Chinese',
+      id_doc_type: '香港出生證明書',
+      id_doc_number: 'S891234(5)',
+      residency_status: '香港永久性居民 / 居留權',
+      home_language: '粵語 Cantonese',
+      religion: '基督教 Christianity',
+      residential_area: '皇后山邨',
+      address: '新界粉嶺龍馬路66號皇后山邨皇溢樓 15 樓 1508 室',
+      notification_email: 'chikeung.chan@example.com',
+      father_name_zh: '陳志強',
+      father_name_en: 'CHAN CHI KEUNG',
+      father_mobile: '91234567',
+      father_occupation: '資訊科技經理',
+      father_education: "學士學位 Bachelor's Degree",
+      mother_name_zh: '林嘉欣',
+      mother_name_en: 'LAM KA YAN',
+      mother_mobile: '62345678',
+      mother_occupation: '行政主任',
+      mother_education: "學士學位 Bachelor's Degree",
+      emergency_role: '母親 Mother',
+      emergency_contact_name: '林嘉欣',
+      emergency_contact_phone: '62345678',
+      sibling_current_qhs: '陳大文 3A班',
+      sa_alumni_details: '兄長陳大文畢業於救世軍中原慈善基金皇后山幼稚園 (2024)',
+      parent_qhs_sa_staff: '沒有 None',
+      church_corps_name: '救世軍皇后山隊',
+      grade_chinese: 'A',
+      grade_english: 'A',
+      grade_math: 'A+',
+      grade_gs_science: 'A',
+      conduct_grade: 'A',
+      awards: [
+        { year: '2026', activity: '第77屆香港學校朗誦節（粵語詩詞獨誦）', award: '優良獎' },
+        { year: '2026', activity: 'ABRSM 英國皇家音樂學院鋼琴考試', award: '三級優異 (Merit)' }
+      ],
+      health_sen_notes: '無',
+      documents: {
+        doc_photo: { name: 'chan_tsz_long_photo.jpg', size: '412 KB' },
+        doc_id: { name: 'hk_birth_cert_S8912345.pdf', size: '1.2 MB' },
+        doc_poa: { name: 'poa_choice_and_result_27_123456.pdf', size: '980 KB' },
+        doc_report: { name: 'k3_learning_assessment_report.pdf', size: '1.6 MB' },
+        doc_awards: { name: 'certificates_portfolio.pdf', size: '2.1 MB' }
+      },
+      pics_agree: true
+    };
+
+    // Relational SQL Schema Reference
+    const SQL_SCHEMA_TEXT = `-- 救世軍中原慈善基金皇后山學校 (QHS) 網上入學申請系統資料庫結構
+-- Compatible with MySQL 8.0+ / PostgreSQL 14+
+
+CREATE TABLE applications (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  application_ref_no VARCHAR(20) UNIQUE NOT NULL,       -- 申請編號 (e.g. QHS2027-0001)
+  academic_year VARCHAR(15) NOT NULL,                   -- 申請學年 (e.g. 2027-2028)
+  application_category VARCHAR(30) NOT NULL,            -- P1_WAITING_LIST / P1_DISCRETIONARY_PRE / TRANSFER_P1_P6
+  applying_grade VARCHAR(5) NOT NULL,                   -- P1, P2, P3, P4, P5, P6
+  current_school_net VARCHAR(10),                       -- 81, 80, 83, 84, OTHER
+  edb_poa_no VARCHAR(20),                               -- 教育局小一入學申請編號 (e.g. 27-123456)
+  poa_allocated_school VARCHAR(120),
+  poa_discretionary_applied VARCHAR(10),
+  poa_central_first_choice VARCHAR(50),
+  current_school_name VARCHAR(150) NOT NULL,
+  current_class_grade VARCHAR(30) NOT NULL,
+  strn VARCHAR(15),                                     -- 8位學生編號
+  student_name_zh VARCHAR(50) NOT NULL,
+  student_surname_en VARCHAR(50) NOT NULL,
+  student_given_name_en VARCHAR(80) NOT NULL,
+  gender CHAR(1) NOT NULL,                              -- M / F
+  dob DATE NOT NULL,
+  place_of_birth VARCHAR(50) NOT NULL,
+  nationality VARCHAR(50) NOT NULL,
+  id_doc_type VARCHAR(30) NOT NULL,
+  id_doc_number VARCHAR(30) NOT NULL,
+  residency_status VARCHAR(50) NOT NULL,
+  home_language VARCHAR(30),
+  religion VARCHAR(30),
+  residential_area VARCHAR(50) NOT NULL,
+  address TEXT NOT NULL,
+  notification_email VARCHAR(120) NOT NULL,
+  father_name_zh VARCHAR(50),
+  father_name_en VARCHAR(100),
+  father_mobile VARCHAR(20),
+  father_occupation VARCHAR(80),
+  father_education VARCHAR(50),
+  mother_name_zh VARCHAR(50),
+  mother_name_en VARCHAR(100),
+  mother_mobile VARCHAR(20),
+  mother_occupation VARCHAR(80),
+  mother_education VARCHAR(50),
+  emergency_role VARCHAR(30) NOT NULL,
+  emergency_contact_name VARCHAR(80) NOT NULL,
+  emergency_contact_phone VARCHAR(20) NOT NULL,
+  sibling_current_qhs VARCHAR(100),
+  sa_alumni_details VARCHAR(150),
+  parent_qhs_sa_staff VARCHAR(50),
+  church_corps_name VARCHAR(80),
+  grade_chinese VARCHAR(20),
+  grade_english VARCHAR(20),
+  grade_math VARCHAR(20),
+  grade_gs_science VARCHAR(20),
+  conduct_grade VARCHAR(10),
+  health_sen_notes TEXT,
+  application_status VARCHAR(25) DEFAULT 'SUBMITTED',   -- SUBMITTED / INTERVIEW_SCHEDULED / ADMITTED / WAITLIST
+  submitted_at DATETIME NOT NULL,
+  updated_at DATETIME
+);
+
+CREATE TABLE application_awards (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  application_id BIGINT NOT NULL,
+  display_order TINYINT NOT NULL,                       -- 1 to 3
+  award_year VARCHAR(10),
+  activity_name VARCHAR(150) NOT NULL,
+  award_level VARCHAR(100),
+  CONSTRAINT fk_awards_application FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE CASCADE
+);
+
+CREATE TABLE application_documents (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  application_id BIGINT NOT NULL,
+  document_category VARCHAR(30) NOT NULL,               -- DOC_PHOTO / DOC_ID / DOC_POA / DOC_REPORT / DOC_AWARDS
+  original_filename VARCHAR(255) NOT NULL,
+  file_size_label VARCHAR(30),
+  storage_path VARCHAR(255) NOT NULL,                   -- Object Storage Key (S3 / Azure Blob / Local NAS)
+  uploaded_at DATETIME NOT NULL,
+  CONSTRAINT fk_docs_application FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE CASCADE
+);`;
+
+    function initStorage() {
+      try {
+        const existing = localStorage.getItem(STORAGE_KEY);
+        if (!existing) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([DEMO_APPLICATION]));
+        }
+      } catch (err) {
+        console.error('Storage initialization error:', err);
+      }
+    }
+
+    function getAllApplications() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [DEMO_APPLICATION];
+      } catch (err) {
+        return [DEMO_APPLICATION];
+      }
+    }
+
+    function saveAllApplications(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        showToast('儲存資料時發生錯誤，請檢查瀏覽器設定。', 'error');
+      }
+    }
+
+    // View Router
+    function navigateTo(viewName) {
+      const views = ['home', 'form', 'success', 'lookup', 'print'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      const headerActions = document.getElementById('header-nav-actions');
+      if (viewName === 'home') {
+        headerActions.classList.add('hidden');
+      } else {
+        headerActions.classList.remove('hidden');
+      }
+
+      if (viewName === 'lookup') {
+        document.getElementById('verified-action-panel').classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle Collapsible Application Notes Box
+    function toggleNotesBox() {
+      const content = document.getElementById('notes-content');
+      const chevron = document.getElementById('notes-chevron');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+    }
+
+    // Category & Grade Change Handlers for POA Record Highlighting
+    function handleCategoryChange() {
+      const category = document.getElementById('application_category').value;
+      const gradeSelect = document.getElementById('applying_grade');
+      if (category === 'P1_WAITING_LIST' || category === 'P1_DISCRETIONARY_PRE') {
+        gradeSelect.value = 'P1';
+      }
+      updatePoaSectionVisibility();
+    }
+
+    function handleGradeChange() {
+      updatePoaSectionVisibility();
+    }
+
+    function updatePoaSectionVisibility() {
+      const category = document.getElementById('application_category').value;
+      const grade = document.getElementById('applying_grade').value;
+      const poaBox = document.getElementById('poa-record-section');
+      if (grade === 'P1' || category === 'P1_WAITING_LIST' || category === 'P1_DISCRETIONARY_PRE') {
+        poaBox.classList.remove('hidden');
+      } else {
+        poaBox.classList.add('hidden');
+      }
+    }
+
+    function setQuickEstate(val) {
+      const input = document.getElementById('residential_area');
+      if (input) {
+        input.value = val;
+        autoSaveDraft();
+      }
+    }
+
+    // Dynamic ECA Rows (Up to 3 items)
+    function renderEcaRows() {
+      const container = document.getElementById('eca-list-container');
+      const countBadge = document.getElementById('eca-count-badge');
+      const addBtn = document.getElementById('btn-add-eca');
+      if (!container) return;
+
+      countBadge.textContent = ecaItems.length;
+      addBtn.disabled = ecaItems.length >= 3;
+      if (ecaItems.length >= 3) {
+        addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      container.innerHTML = ecaItems.map((item, idx) => `
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">年份 Year</label>
+            <input type="text" value="${escapeHtml(item.year)}" oninput="updateEcaField(${idx}, 'year', this.value)" placeholder="2026" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sa-red" />
+          </div>
+          <div class="sm:col-span-5">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">活動／比賽名稱 Activity / Competition</label>
+            <input type="text" value="${escapeHtml(item.activity)}" oninput="updateEcaField(${idx}, 'activity', this.value)" placeholder="例如：香港學校朗誦節" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sa-red" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">獎項／級別 Award / Level</label>
+            <input type="text" value="${escapeHtml(item.award)}" oninput="updateEcaField(${idx}, 'award', this.value)" placeholder="例如：優異獎 / 鋼琴三級" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sa-red" />
+          </div>
+          <div class="sm:col-span-1 flex justify-end">
+            ${ecaItems.length > 1 ? `
+              <button type="button" onclick="removeEcaRow(${idx})" title="移除項目" class="p-1.5 text-slate-400 hover:text-sa-red rounded transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            ` : '<span class="text-[10px] text-slate-300 py-1.5">#1</span>'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addEcaRow() {
+      if (ecaItems.length >= 3) return;
+      ecaItems.push({ year: '', activity: '', award: '' });
+      renderEcaRows();
+      autoSaveDraft();
+    }
+
+    function removeEcaRow(idx) {
+      if (ecaItems.length <= 1) return;
+      ecaItems.splice(idx, 1);
+      renderEcaRows();
+      autoSaveDraft();
+    }
+
+    function updateEcaField(idx, field, val) {
+      if (ecaItems[idx]) {
+        ecaItems[idx][field] = val;
+        autoSaveDraft();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Start New Application
+    function startNewApplication() {
+      editingRefNo = null;
+      document.getElementById('edit-mode-banner').classList.add('hidden');
+      document.getElementById('admission-form').reset();
+      ecaItems = [{ year: '', activity: '', award: '' }];
+      uploadedDocs = { doc_photo: null, doc_id: null, doc_poa: null, doc_report: null, doc_awards: null };
+      updateAllDocumentStatuses();
+
+      try {
+        const draftRaw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (draftRaw) {
+          const draft = JSON.parse(draftRaw);
+          fillFormFields(draft);
+          showToast('已自動恢復您上次未遞交的填寫草稿。', 'info');
+        }
+      } catch (e) {}
+
+      renderEcaRows();
+      updatePoaSectionVisibility();
+      goToStep(1, true);
+      navigateTo('form');
+    }
+
+    function autoSaveDraft() {
+      if (editingRefNo) return;
+      try {
+        const payload = collectFormPayload();
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(payload));
+        const statusEl = document.getElementById('autosave-status');
+        if (statusEl) {
+          statusEl.textContent = '草稿已暫存 ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+      } catch (e) {}
+    }
+
+    // Stepper Navigation & Validation
+    function goToStep(stepNumber, skipValidation = false) {
+      if (!skipValidation && stepNumber > currentStep) {
+        for (let s = currentStep; s < stepNumber; s++) {
+          if (!validateStep(s)) return;
+        }
+      }
+
+      currentStep = stepNumber;
+
+      for (let i = 1; i <= totalSteps; i++) {
+        const stepEl = document.getElementById(`form-step-${i}`);
+        const pillEl = document.getElementById(`step-pill-${i}`);
+        if (i === currentStep) {
+          stepEl.classList.remove('hidden');
+          pillEl.className = 'step-pill text-left p-2 rounded-lg border border-sa-red bg-sa-light text-sa-red font-medium transition';
+        } else if (i < currentStep) {
+          stepEl.classList.add('hidden');
+          pillEl.className = 'step-pill text-left p-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 font-medium transition';
+        } else {
+          stepEl.classList.add('hidden');
+          pillEl.className = 'step-pill text-left p-2 rounded-lg border border-slate-200 bg-white text-slate-500 font-medium transition';
+        }
+      }
+
+      document.getElementById('step-counter-label').textContent = `步驟 ${currentStep} / ${totalSteps} (Step ${currentStep} of ${totalSteps})`;
+      document.getElementById('form-progress-bar').style.width = `${(currentStep / totalSteps) * 100}%`;
+
+      document.getElementById('btn-prev-step').disabled = (currentStep === 1);
+      if (currentStep === totalSteps) {
+        document.getElementById('btn-next-step').classList.add('hidden');
+        document.getElementById('btn-submit-form').classList.remove('hidden');
+        renderStep6ReviewSummary();
+      } else {
+        document.getElementById('btn-next-step').classList.remove('hidden');
+        document.getElementById('btn-submit-form').classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(delta) {
+      const next = currentStep + delta;
+      if (next >= 1 && next <= totalSteps) {
+        goToStep(next, delta < 0);
+      }
+    }
+
+    function validateStep(stepNum) {
+      const stepContainer = document.getElementById(`form-step-${stepNum}`);
+      const requiredFields = stepContainer.querySelectorAll('[required]');
+      for (let field of requiredFields) {
+        if (!field.checkValidity()) {
+          field.focus();
+          field.classList.add('border-sa-red', 'ring-2', 'ring-sa-red/30');
+          showToast('請填寫所有必填項目 (*) 後再繼續。', 'error');
+          setTimeout(() => field.classList.remove('border-sa-red', 'ring-2', 'ring-sa-red/30'), 2500);
+          return false;
+        }
+      }
+
+      // Step 5 Required Documents Validation
+      if (stepNum === 5) {
+        if (!uploadedDocs.doc_photo || !uploadedDocs.doc_id || !uploadedDocs.doc_report) {
+          showToast('請上載所有「必交 Required」證明文件（近照、出生證/身份證及成績表）。', 'error');
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function handleFileUpload(input, docKey) {
+      if (input.files && input.files.length > 0) {
+        const file = input.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('檔案大小超過 5MB 上限，請重新選擇。', 'error');
+          input.value = '';
+          return;
+        }
+        const sizeKB = Math.round(file.size / 1024);
+        const sizeStr = sizeKB > 1024 ? `${(sizeKB / 1024).toFixed(1)} MB` : `${sizeKB} KB`;
+        uploadedDocs[docKey] = { name: file.name, size: sizeStr };
+        updateAllDocumentStatuses();
+        autoSaveDraft();
+        showToast(`已成功選取檔案：${file.name}`, 'success');
+      }
+    }
+
+    function updateAllDocumentStatuses() {
+      const keys = ['doc_photo', 'doc_id', 'doc_poa', 'doc_report', 'doc_awards'];
+      keys.forEach(k => {
+        const el = document.getElementById(`${k}_status`);
+        if (!el) return;
+        if (uploadedDocs[k] && uploadedDocs[k].name) {
+          el.textContent = `✓ 已上載：${uploadedDocs[k].name} (${uploadedDocs[k].size})`;
+          el.className = 'text-xs font-semibold text-emerald-700 mt-1';
+        } else {
+          el.textContent = '尚未選擇檔案';
+          el.className = 'text-xs font-medium text-slate-500 mt-1';
+        }
+      });
+    }
+
+    function collectFormPayload() {
+      const form = document.getElementById('admission-form');
+      const formData = new FormData(form);
+      const payload = {};
+
+      formData.forEach((val, key) => {
+        payload[key] = val;
+      });
+
+      payload.awards = ecaItems.filter(item => item.activity.trim() !== '' || item.award.trim() !== '');
+      payload.documents = JSON.parse(JSON.stringify(uploadedDocs));
+      payload.pics_agree = document.getElementById('pics_agree').checked;
+
+      return payload;
+    }
+
+    function renderStep6ReviewSummary() {
+      const data = collectFormPayload();
+      const catMap = {
+        P1_WAITING_LIST: '小一候補生申請 (P1 Waiting List / 叩門)',
+        P1_DISCRETIONARY_PRE: '小一自行分配學位網上預先登記 (P1 Discretionary Pre-registration)',
+        TRANSFER_P1_P6: '各級插班生申請 (P1–P6 Transfer Admission)'
+      };
+
+      const awardsText = (data.awards && data.awards.length > 0)
+        ? data.awards.map(a => `${a.year ? `[${a.year}] ` : ''}${a.activity} (${a.award})`).join('；')
+        : '無';
+
+      document.getElementById('step6-review-summary').innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <span class="font-bold text-sa-red text-sm">申請資料摘要預覽 Summary Preview</span>
+          <button type="button" onclick="goToStep(1, true)" class="text-xs text-sa-red underline font-semibold">返回修改</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+          <div><span class="text-slate-500">申請類別：</span><strong>${catMap[data.application_category] || data.application_category}</strong></div>
+          <div><span class="text-slate-500">擬入讀年級：</span><strong>${data.applying_grade} (${data.academic_year})</strong></div>
+          <div><span class="text-slate-500">學生姓名：</span><strong>${data.student_name_zh || '—'} (${data.student_surname_en || ''} ${data.student_given_name_en || ''})</strong></div>
+          <div><span class="text-slate-500">出生日期 / 證件：</span>${data.dob || '—'} / ${data.id_doc_number || '—'}</div>
+          <div><span class="text-slate-500">居住地區：</span>${data.residential_area || '—'}</div>
+          <div><span class="text-slate-500">現就讀學校：</span>${data.current_school_name || '—'} (${data.current_class_grade || '—'})</div>
+          <div><span class="text-slate-500">主要緊急聯絡人：</span>${data.emergency_contact_name || '—'} (${data.emergency_contact_phone || '—'})</div>
+          <div><span class="text-slate-500">通知電郵：</span>${data.notification_email || '—'}</div>
+          <div class="sm:col-span-2"><span class="text-slate-500">課外活動及獎項：</span>${awardsText}</div>
+          <div class="sm:col-span-2"><span class="text-slate-500">已上載文件：</span>
+            近照 (${data.documents.doc_photo?.name || '未交'})、證件 (${data.documents.doc_id?.name || '未交'})、成績表 (${data.documents.doc_report?.name || '未交'})
+          </div>
+        </div>
+      `;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      if (!validateStep(currentStep)) return;
+
+      const apps = getAllApplications();
+      const payload = collectFormPayload();
+
+      if (editingRefNo) {
+        const idx = apps.findIndex(a => a.application_ref_no === editingRefNo);
+        if (idx !== -1) {
+          payload.application_ref_no = editingRefNo;
+          payload.submitted_at = apps[idx].submitted_at;
+          payload.updated_at = new Date().toISOString().slice(0, 19).replace('T', ' ');
+          apps[idx] = payload;
+          saveAllApplications(apps);
+          currentActiveRecord = payload;
+          showToast('申請資料已成功更新！', 'success');
+          renderPrintView(payload);
+          navigateTo('print');
+        }
+      } else {
+        const nextNum = String(apps.length + 1).padStart(4, '0');
+        const newRef = `QHS2027-${nextNum}`;
+        payload.application_ref_no = newRef;
+        payload.submitted_at = new Date().toISOString().slice(0, 19).replace('T', ' ');
+
+        apps.push(payload);
+        saveAllApplications(apps);
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        currentActiveRecord = payload;
+
+        document.getElementById('submitted-ref-number').textContent = newRef;
+        navigateTo('success');
+      }
+    }
+
+    function copyRefNumber() {
+      const refText = document.getElementById('submitted-ref-number').textContent;
+      copyTextFallback(refText, `已複製申請編號：${refText}`);
+    }
+
+    function copyTextFallback(text, successMessage) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage, 'success');
+      } catch (err) {
+        showToast('無法自動複製，請手動選取複製。', 'error');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Lookup Portal Logic
+    function switchVerifyMode(mode) {
+      lookupVerifyMode = mode;
+      const tabDob = document.getElementById('verify-tab-dob');
+      const tabDoc = document.getElementById('verify-tab-doc');
+      const boxDob = document.getElementById('verify-input-dob');
+      const boxDoc = document.getElementById('verify-input-doc');
+      const inputDob = document.getElementById('lookup-dob');
+      const inputDoc = document.getElementById('lookup-doc');
+
+      if (mode === 'dob') {
+        tabDob.className = 'py-2 px-3 rounded-lg border border-sa-red bg-sa-light text-sa-red font-semibold transition';
+        tabDoc.className = 'py-2 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold transition';
+        boxDob.classList.remove('hidden');
+        boxDoc.classList.add('hidden');
+        inputDob.required = true;
+        inputDoc.required = false;
+      } else {
+        tabDoc.className = 'py-2 px-3 rounded-lg border border-sa-red bg-sa-light text-sa-red font-semibold transition';
+        tabDob.className = 'py-2 px-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold transition';
+        boxDoc.classList.remove('hidden');
+        boxDob.classList.add('hidden');
+        inputDoc.required = true;
+        inputDob.required = false;
+      }
+    }
+
+    function fillDemoLookup() {
+      document.getElementById('lookup-ref').value = 'QHS2027-0001';
+      if (lookupVerifyMode === 'dob') {
+        document.getElementById('lookup-dob').value = '2021-06-15';
+      } else {
+        document.getElementById('lookup-doc').value = 'S891234(5)';
+      }
+      showToast('已填入示範申請編號：QHS2027-0001', 'info');
+    }
+
+    function handleLookupVerify(e) {
+      e.preventDefault();
+      const refInput = document.getElementById('lookup-ref').value.trim().toUpperCase();
+      const apps = getAllApplications();
+
+      let found = null;
+      if (lookupVerifyMode === 'dob') {
+        const dobInput = document.getElementById('lookup-dob').value;
+        found = apps.find(a => a.application_ref_no.toUpperCase() === refInput && a.dob === dobInput);
+      } else {
+        const docInput = document.getElementById('lookup-doc').value.trim().toUpperCase();
+        found = apps.find(a => a.application_ref_no.toUpperCase() === refInput && (a.id_doc_number || '').toUpperCase() === docInput);
+      }
+
+      if (!found) {
+        showToast('找不到相符的申請記錄，請核對申請編號及核實資料。', 'error');
+        document.getElementById('verified-action-panel').classList.add('hidden');
+        return;
+      }
+
+      currentActiveRecord = found;
+      const catMap = {
+        P1_WAITING_LIST: '小一候補生申請',
+        P1_DISCRETIONARY_PRE: '小一自行分配學位預先登記',
+        TRANSFER_P1_P6: '各級插班生申請'
+      };
+
+      document.getElementById('verified-ref-badge').textContent = found.application_ref_no;
+      document.getElementById('verified-student-name').textContent = `${found.student_name_zh} ${found.student_surname_en} ${found.student_given_name_en}`;
+      document.getElementById('verified-category-text').textContent = `${catMap[found.application_category] || found.application_category} (${found.applying_grade})`;
+      document.getElementById('verified-action-panel').classList.remove('hidden');
+      showToast('身份核實成功！請選擇操作項目。', 'success');
+    }
+
+    function editVerifiedRecord() {
+      if (currentActiveRecord) {
+        populateFormForEdit(currentActiveRecord);
+      }
+    }
+
+    function printVerifiedRecord() {
+      if (currentActiveRecord) {
+        renderPrintView(currentActiveRecord);
+        navigateTo('print');
+      }
+    }
+
+    function fillFormFields(record) {
+      const form = document.getElementById('admission-form');
+      Object.keys(record).forEach(key => {
+        if (key === 'awards' || key === 'documents') return;
+        const field = form.elements[key];
+        if (field) {
+          if (field.type === 'checkbox') {
+            field.checked = Boolean(record[key]);
+          } else {
+            field.value = record[key];
+          }
+        }
+      });
+
+      if (Array.isArray(record.awards) && record.awards.length > 0) {
+        ecaItems = JSON.parse(JSON.stringify(record.awards));
+      } else {
+        ecaItems = [{ year: '', activity: '', award: '' }];
+      }
+
+      if (record.documents) {
+        uploadedDocs = JSON.parse(JSON.stringify(record.documents));
+      }
+      updateAllDocumentStatuses();
+    }
+
+    function populateFormForEdit(record) {
+      editingRefNo = record.application_ref_no;
+      document.getElementById('editing-ref-display').textContent = editingRefNo;
+      document.getElementById('edit-mode-banner').classList.remove('hidden');
+
+      fillFormFields(record);
+      renderEcaRows();
+      updatePoaSectionVisibility();
+      goToStep(1, true);
+      navigateTo('form');
+      showToast('已載入申請資料，您現在可以進行修改。', 'info');
+    }
+
+    function openPrintViewForCurrent() {
+      if (currentActiveRecord) {
+        renderPrintView(currentActiveRecord);
+        navigateTo('print');
+      }
+    }
+
+    function editFromPrintView() {
+      if (currentActiveRecord) {
+        populateFormForEdit(currentActiveRecord);
+      }
+    }
+
+    // Render A4 Institutional Print Summary
+    function renderPrintView(data) {
+      document.getElementById('print-ref-no').textContent = data.application_ref_no;
+      document.getElementById('print-submitted-at').textContent = data.submitted_at || '';
+      document.getElementById('print-slip-ref').textContent = data.application_ref_no;
+      document.getElementById('print-slip-name').textContent = `${data.student_name_zh} (${data.student_surname_en} ${data.student_given_name_en})`;
+      document.getElementById('print-slip-grade').textContent = `${data.applying_grade} (${data.academic_year})`;
+      document.getElementById('print-slip-doc').textContent = data.id_doc_number;
+
+      const catMap = {
+        P1_WAITING_LIST: '小一候補生申請 (P1 Waiting List / 叩門)',
+        P1_DISCRETIONARY_PRE: '小一自行分配學位網上預先登記 (P1 Discretionary Pre-registration)',
+        TRANSFER_P1_P6: '各級插班生申請 (P1–P6 Transfer Admission)'
+      };
+      const genderMap = { M: '男 Male', F: '女 Female' };
+
+      const poaHtml = (data.applying_grade === 'P1' || data.application_category.startsWith('P1')) ? `
+        <div class="col-span-2 bg-slate-50 border border-slate-300 rounded p-2 mt-1">
+          <span class="font-bold text-slate-700">小一入學統籌辦法紀錄：</span>
+          申請編號 (${data.edb_poa_no || '—'}) | 自行階段報讀本校 (${data.poa_discretionary_applied || '—'}) | 統一派位志願 (${data.poa_central_first_choice || '—'})
+          ${data.poa_allocated_school ? ` | 獲派學校：${data.poa_allocated_school}` : ''}
+        </div>
+      ` : '';
+
+      const awardsRows = (data.awards && data.awards.length > 0)
+        ? data.awards.map((a, i) => `<tr><td class="border border-slate-300 px-2 py-1">${i + 1}</td><td class="border border-slate-300 px-2 py-1">${a.year || '—'}</td><td class="border border-slate-300 px-2 py-1">${a.activity}</td><td class="border border-slate-300 px-2 py-1">${a.award}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="border border-slate-300 px-2 py-1 text-center text-slate-400">沒有填報項目</td></tr>';
+
+      const docs = data.documents || {};
+
+      document.getElementById('print-content-body').innerHTML = `
+        <!-- Section 1 -->
+        <div>
+          <h4 class="bg-slate-100 border-l-4 border-sa-red px-3 py-1 font-bold text-slate-800 mb-1.5">一、報讀類別及現讀學校 Admission Category &amp; Current School</h4>
+          <div class="grid grid-cols-2 gap-y-1 gap-x-6 px-2">
+            <div><span class="text-slate-500">申請學年：</span><strong>${data.academic_year}</strong></div>
+            <div><span class="text-slate-500">申請類別：</span><strong>${catMap[data.application_category] || data.application_category}</strong></div>
+            <div><span class="text-slate-500">擬入讀年級：</span><strong>${data.applying_grade}</strong></div>
+            <div><span class="text-slate-500">現屬小一校網：</span>${data.current_school_net} 校網</div>
+            <div><span class="text-slate-500">現就讀學校：</span>${data.current_school_name} (${data.current_class_grade})</div>
+            <div><span class="text-slate-500">學生編號 STRN：</span>${data.strn || '不適用'}</div>
+            ${poaHtml}
+          </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div>
+          <h4 class="bg-slate-100 border-l-4 border-sa-red px-3 py-1 font-bold text-slate-800 mb-1.5">二、學生個人資料 Student Particulars</h4>
+          <div class="grid grid-cols-2 gap-y-1 gap-x-6 px-2">
+            <div><span class="text-slate-500">中文姓名：</span><strong>${data.student_name_zh}</strong></div>
+            <div><span class="text-slate-500">英文姓名：</span><strong>${data.student_surname_en} ${data.student_given_name_en}</strong></div>
+            <div><span class="text-slate-500">性別 / 出生日期：</span>${genderMap[data.gender] || data.gender} / ${data.dob}</div>
+            <div><span class="text-slate-500">出生地點 / 國籍：</span>${data.place_of_birth} / ${data.nationality}</div>
+            <div><span class="text-slate-500">身份證明文件：</span>${data.id_doc_type} (${data.id_doc_number})</div>
+            <div><span class="text-slate-500">居港身份：</span>${data.residency_status}</div>
+            <div><span class="text-slate-500">家庭語言 / 宗教：</span>${data.home_language} / ${data.religion}</div>
+            <div><span class="text-slate-500">居住地區：</span>${data.residential_area}</div>
+            <div class="col-span-2"><span class="text-slate-500">通訊地址：</span>${data.address}</div>
+            <div class="col-span-2"><span class="text-slate-500">通知電郵：</span>${data.notification_email}</div>
+          </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div>
+          <h4 class="bg-slate-100 border-l-4 border-sa-red px-3 py-1 font-bold text-slate-800 mb-1.5">三、家長／監護人資料 Parent / Guardian Details</h4>
+          <div class="grid grid-cols-2 gap-y-1 gap-x-6 px-2">
+            <div><span class="text-slate-500">父親姓名：</span>${data.father_name_zh || '—'} (${data.father_name_en || '—'})</div>
+            <div><span class="text-slate-500">父親電話 / 職業：</span>${data.father_mobile || '—'} / ${data.father_occupation || '—'}</div>
+            <div><span class="text-slate-500">母親姓名：</span>${data.mother_name_zh || '—'} (${data.mother_name_en || '—'})</div>
+            <div><span class="text-slate-500">母親電話 / 職業：</span>${data.mother_mobile || '—'} / ${data.mother_occupation || '—'}</div>
+            <div class="col-span-2"><span class="text-slate-500">主要緊急聯絡人：</span><strong>${data.emergency_contact_name}</strong> (${data.emergency_role} — 電話：${data.emergency_contact_phone})</div>
+          </div>
+        </div>
+
+        <!-- Section 4 -->
+        <div>
+          <h4 class="bg-slate-100 border-l-4 border-sa-red px-3 py-1 font-bold text-slate-800 mb-1.5">四、與本校關係、學業成績及課外活動 Affiliation, Academic &amp; ECA</h4>
+          <div class="grid grid-cols-2 gap-y-1 gap-x-6 px-2 mb-2">
+            <div><span class="text-slate-500">兄／姊就讀本校：</span>${data.sibling_current_qhs || '無'}</div>
+            <div><span class="text-slate-500">本校／救世軍校友：</span>${data.sa_alumni_details || '無'}</div>
+            <div><span class="text-slate-500">教職員／同工聯繫：</span>${data.parent_qhs_sa_staff || '無'}</div>
+            <div><span class="text-slate-500">所屬教會／部隊：</span>${data.church_corps_name || '—'}</div>
+            <div class="col-span-2"><span class="text-slate-500">最近期成績及操行：</span>中文 (${data.grade_chinese || '—'}) | 英文 (${data.grade_english || '—'}) | 數學 (${data.grade_math || '—'}) | 常識/科學 (${data.grade_gs_science || '—'}) | 操行 (${data.conduct_grade || '—'})</div>
+            <div class="col-span-2"><span class="text-slate-500">健康／特別學習支援：</span>${data.health_sen_notes || '無'}</div>
+          </div>
+          <table class="w-full border-collapse border border-slate-300 text-[11px]">
+            <thead>
+              <tr class="bg-slate-50">
+                <th class="border border-slate-300 px-2 py-1 text-left w-10">#</th>
+                <th class="border border-slate-300 px-2 py-1 text-left w-20">年份</th>
+                <th class="border border-slate-300 px-2 py-1 text-left">活動／比賽名稱</th>
+                <th class="border border-slate-300 px-2 py-1 text-left">獎項／級別</th>
+              </tr>
+            </thead>
+            <tbody>${awardsRows}</tbody>
+          </table>
+        </div>
+
+        <!-- Section 5 -->
+        <div>
+          <h4 class="bg-slate-100 border-l-4 border-sa-red px-3 py-1 font-bold text-slate-800 mb-1.5">五、已上載證明文件核對清單 Uploaded Documents Checklist</h4>
+          <div class="grid grid-cols-2 gap-1.5 px-2 text-[11px]">
+            <div>[ ${docs.doc_photo ? '✓' : ' '} ] 學生證件近照：${docs.doc_photo?.name || '未上載'}</div>
+            <div>[ ${docs.doc_id ? '✓' : ' '} ] 出生證／身份證：${docs.doc_id?.name || '未上載'}</div>
+            <div>[ ${docs.doc_poa ? '✓' : ' '} ] 小一派位文件：${docs.doc_poa?.name || '不適用/未上載'}</div>
+            <div>[ ${docs.doc_report ? '✓' : ' '} ] 學校成績表／報告：${docs.doc_report?.name || '未上載'}</div>
+            <div class="col-span-2">[ ${docs.doc_awards ? '✓' : ' '} ] 證書／獎狀／推薦信：${docs.doc_awards?.name || '未上載'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Backend Schema & JSON API Modal
+    function toggleSchemaModal(show) {
+      const modal = document.getElementById('schema-modal');
+      if (show) {
+        const latest = currentActiveRecord || getAllApplications().slice(-1)[0] || DEMO_APPLICATION;
+        document.getElementById('schema-sql-display').textContent = SQL_SCHEMA_TEXT;
+        document.getElementById('schema-json-display').textContent = JSON.stringify(latest, null, 2);
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function switchSchemaTab(tab) {
+      activeSchemaTab = tab;
+      const sqlTab = document.getElementById('schema-tab-sql');
+      const jsonTab = document.getElementById('schema-tab-json');
+      const sqlPre = document.getElementById('schema-sql-display');
+      const jsonPre = document.getElementById('schema-json-display');
+
+      if (tab === 'sql') {
+        sqlTab.className = 'px-4 py-2 rounded-t-lg bg-slate-900 text-sky-400 font-bold border-t border-x border-slate-700';
+        jsonTab.className = 'px-4 py-2 rounded-t-lg text-slate-300 hover:text-white font-semibold';
+        sqlPre.classList.remove('hidden');
+        jsonPre.classList.add('hidden');
+      } else {
+        jsonTab.className = 'px-4 py-2 rounded-t-lg bg-slate-900 text-emerald-400 font-bold border-t border-x border-slate-700';
+        sqlTab.className = 'px-4 py-2 rounded-t-lg text-slate-300 hover:text-white font-semibold';
+        jsonPre.classList.remove('hidden');
+        sqlPre.classList.add('hidden');
+      }
+    }
+
+    function copyActiveSchemaContent() {
+      const text = activeSchemaTab === 'sql'
+        ? document.getElementById('schema-sql-display').textContent
+        : document.getElementById('schema-json-display').textContent;
+      copyTextFallback(text, `已複製 ${activeSchemaTab.toUpperCase()} 結構內容至剪貼簿！`);
+    }
+
+    // Toast Notification Helper
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-700',
+        error: 'bg-sa-red text-white border-sa-dark',
+        info: 'bg-slate-800 text-white border-slate-900'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Initialize Application on Window Load
+    window.onload = function () {
+      initStorage();
+      renderEcaRows();
+    };
+  </script>
+</body>
+</html>
